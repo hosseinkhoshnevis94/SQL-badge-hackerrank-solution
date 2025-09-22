@@ -193,6 +193,21 @@ WHERE lat_n =
     WHERE lat_n > 38.7780
 )
 
+-- weather observation station 18
+SELECT ROUND(
+    (MAX(LAT_N) - MIN(LAT_N)) + (MAX(LONG_W) - MIN(LONG_W)) 
+) AS manhattan_distance
+FROM STATION
+
+-- weather observation station 19
+SELECT ROUND(
+    SQRT(
+        POWER((MAX(LAT_N)-MIN(LAT_N)),2) +
+        POWER((MAX(LONG_W)-MIN(LONG_W)),2)
+    )
+,4) AS euclidean_distance
+FROM STATION
+
 
 -- Employee names
 SELECT NAME
@@ -278,6 +293,14 @@ JOIN COUNTRY
 WHERE COUNTRY.CONTINENT = 'Asia'
 
 -- Average Population of Each Continent
+SELECT 
+    COUNTRY.Continent,
+    FLOOR(AVG(CITY.Population)) AS avg_city_population
+FROM CITY
+JOIN COUNTRY
+  ON CITY.CountryCode = COUNTRY.Code
+GROUP BY COUNTRY.Continent;
+
 
 
 
